@@ -1,1 +1,127 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Ferroviario</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #18212b;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.panel {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px;
+}
+
+h1 {
+  color: #f0c75e;
+  font-size: 30px;
+}
+
+h2 {
+  color: #f0c75e;
+  margin-top: 30px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+button {
+  min-height: 110px;
+  border: 2px solid #71869b;
+  border-radius: 14px;
+  background: #30465b;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px;
+}
+
+button:active {
+  background: #a56d24;
+}
+
+#stop {
+  width: 100%;
+  margin-top: 25px;
+  background: #a52e32;
+  min-height: 85px;
+  border-color: #ff7777;
+}
+
+@media (max-width: 480px) {
+  .buttons { grid-template-columns: 1fr; }
+  button { min-height: 90px; }
+}
+</style>
+</head>
+
+<body>
+<div class="panel">
+  <h1>🚂 PANEL FERROVIARIO</h1>
+  <p>SONIDOS DE FERROCARRIL</p>
+
+  <h2>Mis sonidos</h2>
+
+  <div class="buttons">
+    <button onclick="playSound('aproachin.mp3')">
+      aproachin.mp3
+    </button>
+
+    <button onclick="playSound('motion-02.mp3')">
+      motion-02.mp3
+    </button>
+
+    <button onclick="playSound('motion-06.mp3')">
+      motion-06.mp3
+    </button>
+
+    <button onclick="playSound('motion-12.mp3')">
+      motion-12.mp3
+    </button>
+
+    <button onclick="playSound('train-station.mp3')">
+      train-station.mp3
+    </button>
+  </div>
+
+  <button id="stop" onclick="stopSound()">
+    ■ PARAR SONIDO
+  </button>
+</div>
+
+<script>
+let currentAudio = null;
+
+function playSound(file) {
+  stopSound();
+  currentAudio = new Audio(file);
+  currentAudio.play().catch(error => {
+    alert("No se pudo reproducir el sonido: " + file);
+  });
+}
+
+function stopSound() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+}
+</script>
+</body>
+</html>
